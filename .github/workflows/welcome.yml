@@ -25,3 +25,11 @@ jobs:
 
     steps:
       - run: echo "This is a test job."
+
+  build:
+    name: Build
+    needs: [test]
+    runs-on: ubuntu-latest
+
+    steps:
+      - run: echo "This is a build job."
