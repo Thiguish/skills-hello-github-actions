@@ -9,7 +9,8 @@ permissions:
   pull-requests: write
 
 jobs:
-  welcome:
+  welcome_pr:
+    if: github.event_name == 'pull_request' && github.event.action == 'opened'
     name: Post welcome comment
     runs-on: ubuntu-latest
 
@@ -18,6 +19,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_URL: ${{ github.event.pull_request.html_url }}
+
+  welcome_main:
+    if: github.event_name != 'pull_request'
+    name: Welcome
+    runs-on: ubuntu-latest
+
+    steps:
+      - run: echo "Welcome to the repository!"
 
   test:
     name: Test
