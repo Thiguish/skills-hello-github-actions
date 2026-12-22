@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  contents: read
   pull-requests: write
 
 jobs:
@@ -33,6 +34,9 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # "uses" ejecuta una acción existente; checkout descarga el repositorio al runner.
+      - name: Checkout repository
+        uses: actions/checkout@v4
       - run: echo "This is a test job."
 
   build:
